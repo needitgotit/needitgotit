@@ -1,88 +1,82 @@
-const services = {
-  "home": {
-    label: "Home & Property Services",
-    items: [
-      { name: "Home Cleaning", price: "From $39/hr", description: "General residential cleaning services." },
-      { name: "Window Cleaning", price: "From $34/hr", description: "Interior and exterior window cleaning." },
-      { name: "Property Cleaning", price: "From $45/hr", description: "Full property cleanups and turnovers." },
-      { name: "Yard Management", price: "From $45/hr", description: "Lawn care, cleanup, and outdoor maintenance." },
-      { name: "Business Management", price: "From $49/hr", description: "Operational and administrative support." },
-      { name: "Organizer", price: "From $29/hr", description: "Home and workspace organization." },
-      { name: "Interior Decoration", price: "From $45/hr", description: "Interior styling and decorating support." }
-    ]
-  },
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Need It! Got It! — On-Demand Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-  "personal": {
-    label: "Personal & Care",
-    items: [
-      { name: "Babysitting", price: "From $22/hr", description: "Reliable childcare services." },
-      { name: "Dog Walking", price: "From $18/hr", description: "Dog walking and pet exercise." },
-      { name: "Personal Shopper", price: "From $25/hr", description: "Errands and shopping assistance." },
-      { name: "Assistant", price: "From $28/hr", description: "Personal assistance and task support." },
-      { name: "Friendship", price: "FREE", description: "Companionship and support services." }
-    ]
-  },
+<header class="nav">
+  <div class="logo">
+    <img src="logo.png" alt="Need It Got It Logo">
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  "delivery": {
-    label: "Delivery & Support",
-    items: [
-      { name: "Vocalist", price: "From $45/hr", description: "Professional vocal performance services." },
-      { name: "Songwriting", price: "From $40/hr", description: "Custom songwriting services." },
-      { name: "Model", price: "From $50/hr", description: "Modeling for events or promotions." },
-      { name: "Clothing Stylist", price: "From $35/hr", description: "Personal and fashion styling." },
-      { name: "Food Reviewer", price: "From $35/hr", description: "Food tasting and review services." }
-    ]
-  },
+<section class="hero">
+  <div class="hero-text">
+    <h1><span>Need It?</span> <strong>Got It.</strong></h1>
+    <p>Reliable, on-demand services built on trust, speed, and professionalism.</p>
+    <div class="hero-buttons">
+      <button onclick="document.getElementById('services').scrollIntoView()">Our Services</button>
+    </div>
+  </div>
+  <div class="hero-mascot">
+    <img src="mascot.png" alt="Need It Got It Mascot">
+  </div>
+</section>
 
-  "events": {
-    label: "Events & Promotion",
-    items: [
-      { name: "Event Staff", price: "From $30/hr", description: "Professional staffing for events." },
-      { name: "Cater Help", price: "From $28/hr", description: "Catering and food service assistance." },
-      { name: "Promoter", price: "From $35/hr", description: "Brand and event promotion." },
-      { name: "Sales", price: "$40/hr or commission", description: "Sales representation and support." }
-    ]
-  }
-};
+<section class="trust">
+  <h2>Trusted. Reliable. Professional.</h2>
+  <p>Serving our community with integrity.</p>
+</section>
 
-// Populate services dropdown
-function loadServices() {
-  const categoryKey = document.getElementById("category").value;
-  const serviceSelect = document.getElementById("service");
+<section id="services" class="services">
+  <h2>Book a Service</h2>
 
-  serviceSelect.innerHTML = "";
-  if (!services[categoryKey]) return;
+  <div class="booking-box">
+    <label>Category</label>
+    <select id="category" onchange="loadServices()">
+      <option value="">Select Category</option>
+      <option value="home">Home & Property</option>
+      <option value="personal">Personal & Care</option>
+      <option value="delivery">Delivery & Support</option>
+      <option value="events">Events & Promotion</option>
+    </select>
 
-  services[categoryKey].items.forEach(service => {
-    const option = document.createElement("option");
-    option.value = service.name;
-    option.textContent = `${service.name} — ${service.price}`;
-    option.dataset.description = service.description;
-    serviceSelect.appendChild(option);
-  });
-}
+    <label>Service</label>
+    <select id="service"></select>
 
-// Booking confirmation
-function bookService() {
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const service = document.getElementById("service").value;
-  const time = document.getElementById("time").value;
+    <label>Preferred Time</label>
+    <input type="datetime-local" id="time">
 
-  if (!name || !email || !service || !time) {
-    alert("Please complete all booking fields.");
-    return;
-  }
+    <label>Your Name</label>
+    <input type="text" id="name">
 
-  alert(
-    `Booking Confirmed!\n\n` +
-    `Service: ${service}\n` +
-    `Scheduled: ${time}\n\n` +
-    `A confirmation will be sent to info.needitgotit@gmail.com`
-  );
+    <label>Your Email</label>
+    <input type="email" id="email">
 
-  // EmailJS / backend hook goes here (already structured safely)
-}
+    <button onclick="bookService()">Confirm Booking</button>
+  </div>
+</section>
 
-// Auto year fix (no more visual mistakes)
-document.getElementById("year").textContent = new Date().getFullYear();
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>📧 info.needitgotit@gmail.com</p>
+  <p>📞 407-233-5378</p>
+</section>
+
+<footer>
+  <p>© <span id="2025"></span> Need It! Got It! — Professional. Reliable. On-Demand.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+  
